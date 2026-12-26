@@ -1,0 +1,61 @@
+name: 'EU Cyber Resilience Act (CRA) Readiness Check'
+description: 'Check any GitHub repository against 10 EU Cyber Resilience Act (Regulation (EU) 2024/2847) controls, OSV.dev & CISA KEV CVEs, and CycloneDX 1.5 SBOM readiness.'
+author: 'CRAForge'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  repository:
+    description: 'Target GitHub repository in owner/repo format (defaults to current repository).'
+    required: false
+    default: ${{ github.repository }}
+  fail-below-score:
+    description: 'Optional minimum CRA readiness score (0-100). Set to 0 to run in advisory mode without failing CI.'
+    required: false
+    default: '0'
+  comment-pr:
+    description: 'Post or update a CRA readiness summary comment on Pull Requests (requires pull-requests: write permission).'
+    required: false
+    default: 'true'
+  api-base-url:
+    description: 'CRAForge API base URL.'
+    required: false
+    default: 'https://craforge.org'
+
+outputs:
+  score:
+    description: 'EU CRA readiness score (0-100).'
+    value: ${{ steps.cra-scan.outputs.score }}
+  risk-grade:
+    description: 'Risk classification (READY, MODERATE, HIGH, CRITICAL).'
+    value: ${{ steps.cra-scan.outputs.risk-grade }}
+  vulnerability-count:
+    description: 'Total OSV.dev vulnerabilities detected across indexed manifests.'
+    value: ${{ steps.cra-scan.outputs.vulnerability-count }}
+  critical-high-count:
+    description: 'Critical and High severity CVEs detected.'
+    value: ${{ steps.cra-scan.outputs.critical-high-count }}
+  component-count:
+    description: 'Total SBOM dependencies indexed.'
+    value: ${{ steps.cra-scan.outputs.component-count }}
+  report-url:
+    description: 'Direct link to the live EU CRA diagnostic scorecard on CRAForge.'
+    value: ${{ steps.cra-scan.outputs.report-url }}
+  passport-url:
+    description: 'Direct link to the hosted EU CRA Trust Passport preview on CRAForge.'
+    value: ${{ steps.cra-scan.outputs.passport-url }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run EU CRA Readiness Scan
+      id: cra-scan
+      shell: bash
+      env:
+        INPUT_REPOSITORY: ${{ inputs.repository }}
+        INPUT_FAIL_BELOW_SCORE: ${{ inputs.fail-below-score }}
+        INPUT_COMMENT_PR: ${{ inputs.comment-pr }}
+        INPUT_API_BASE_URL: ${{ inputs.api-base-url }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: node "${{ github.action_path }}/scripts/run-cra-check.mjs"
