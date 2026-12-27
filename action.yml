@@ -1,5 +1,5 @@
 name: 'EU Cyber Resilience Act (CRA) Readiness Check'
-description: 'Check any GitHub repository against 10 EU Cyber Resilience Act (Regulation (EU) 2024/2847) controls, OSV.dev & CISA KEV CVEs, and CycloneDX 1.5 SBOM readiness.'
+description: 'Check any GitHub repo against 10 EU Cyber Resilience Act (2024/2847) controls, OSV/KEV CVEs & CycloneDX SBOMs.'
 author: 'CRAForge'
 branding:
   icon: 'shield'
