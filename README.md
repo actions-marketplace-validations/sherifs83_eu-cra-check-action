@@ -1,17 +1,17 @@
 # EU Cyber Resilience Act (CRA) Readiness GitHub Action
 
-[![EU CRA 2024/2847](https://craforge.org/api/trust-badge/nordcloud-demo.svg)](https://craforge.org/trust/nordcloud-demo)
+[![EU CRA Readiness](https://craforge.org/api/badge/sherifs83/eu-cra-check-action.svg)](https://craforge.org/?repo=sherifs83/eu-cra-check-action)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Automatically check any public GitHub repository against **10 technical controls of the EU Cyber Resilience Act (Regulation (EU) 2024/2847)** on every Pull Request and push:
+Automatically check any GitHub repository against **10 technical controls of the EU Cyber Resilience Act (Regulation (EU) 2024/2847)** on every Pull Request and push:
 
-- **Article 14 Vulnerability & Incident Reporting Readiness** *(active since 11 September 2026)*
-- **CycloneDX 1.5 SBOM Dependency Manifest Coverage** (`npm`, `Python`, `Go`, `Rust`, `Java`, `PHP`, `Ruby`)
-- **Live OSV.dev & CISA KEV Known Vulnerability Check**
-- **Automated `SECURITY.md`, Dependency Locking, CI Security Gates & Signed Release Checks**
+- **Article 14 Vulnerability & Incident Reporting Readiness** *(mandatory 24h CSIRT/ENISA early warning active since 11 September 2026)*
+- **17 Lockfile & Manifest Formats for CycloneDX 1.5 SBOMs** (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lock`, `go.mod` with MVS deduplication, `Cargo.lock`, `poetry.lock`, `uv.lock`, `composer.lock`, `Gemfile.lock`, `pom.xml`, `*.cdx.json`)
+- **Live OSV.dev & CISA KEV Known Vulnerability Check** *(all actively exploited CISA KEV matches are surfaced unmasked for free)*
+- **Interactive CycloneDX 1.5 VEX Triage & Browser-Local ENISA 24h Kit** (`https://craforge.org/enisa`)
 - **Rich GitHub Job Summary + Pull Request Scorecard Comment + Embeddable Live README Badge**
 
-Powered by **[CRAForge](https://craforge.org)** — automated DevSecOps SBOM, 24/7 Article 14 KEV Watchdog, and 10-year SHA-256 release archiving for software teams selling into Europe ahead of **11 December 2027**.
+Powered by **[CRAForge](https://craforge.org)** — automated DevSecOps SBOM/VEX, 24/7 Article 14 KEV Watchdog, and customer-owned 10-year GitHub Release archiving ahead of **11 December 2027**.
 
 ---
 
@@ -73,18 +73,19 @@ Add this 1-line live SVG badge to your `README.md` (replace `OWNER/REPO` with yo
 | `risk-grade` | Risk level (`READY`, `MODERATE`, `HIGH`, `CRITICAL`). |
 | `vulnerability-count` | Total OSV.dev CVEs detected across indexed manifests. |
 | `critical-high-count` | Count of Critical and High severity vulnerabilities. |
-| `component-count` | Total dependencies indexed for CycloneDX 1.5 SBOM readiness. |
-| `report-url` | Direct URL to your repository's diagnostic scorecard on CRAForge. |
-| `passport-url` | Direct URL to your hosted EU CRA Trust Passport preview. |
+| `component-count` | Total runtime dependencies indexed for CycloneDX 1.5 SBOM readiness. |
+| `report-url` | Direct URL to your repository's diagnostic scorecard & VEX workbench on CRAForge. |
+| `passport-url` | Direct URL to your EU CRA Trust Center preview on CRAForge. |
 
 ---
 
-## Need Continuous 24/7 Article 14 KEV Monitoring & 10-Year SBOM Archiving?
+## Free Tools & Full Documentation
 
-- Try the instant zero-install web scanner: **[https://craforge.org](https://craforge.org)**
-- Explore an interactive Verified EU CRA Trust Passport demo: **[https://craforge.org/trust/nordcloud-demo](https://craforge.org/trust/nordcloud-demo)**
-- Review the full 10-control Regulation (EU) 2024/2847 checklist: **[https://craforge.org/eu-cra-checklist](https://craforge.org/eu-cra-checklist)**
-- Self-serve B2B SaaS plans (14-day full refund guarantee): **[https://craforge.org/pricing](https://craforge.org/pricing)**
+- **Instant Zero-Install Web Scanner & VEX Workbench:** [https://craforge.org](https://craforge.org) *(supports private lockfiles in Frankfurt RAM — zero source code uploaded)*
+- **Free Browser-Local ENISA 24h Report Generator & Self-Hostable Trust HTML Exporter:** [https://craforge.org/enisa](https://craforge.org/enisa)
+- **Live Unlocked Lockfile Sample Pack (`axios/axios` with real SHA-512 hashes & SPDX licenses):** [https://craforge.org/sample-pack](https://craforge.org/sample-pack)
+- **Synthetic EU CRA Trust Center Demo:** [https://craforge.org/trust/kestrel-demo](https://craforge.org/trust/kestrel-demo)
+- **Org-Wide DevSecOps Plans (up to 15 / 50 / unlimited repos, GDPR DPA & EU SCCs):** [https://craforge.org/pricing](https://craforge.org/pricing)
 
 ## License
 
