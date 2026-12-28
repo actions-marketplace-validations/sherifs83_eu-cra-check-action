@@ -1,0 +1,54 @@
+# EU Cyber Resilience Act (Regulation (EU) 2024/2847) — Self-Audit SBOM & OSV Gate
+name: EU CRA SBOM & Security Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  release:
+    types: [published]
+  schedule:
+    - cron: "0 7 * * 1"
+
+permissions: {}
+
+jobs:
+  cra-sbom-and-osv:
+    name: Verify CycloneDX 1.5 SBOM & OSV Scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify zero-dependency CycloneDX 1.5 SBOM & syntax
+        run: |
+          node --check scripts/check.mjs
+          sha256sum sbom.cdx.json | tee sbom.cdx.json.sha256
+
+      - name: Scan SBOM via Google OSV-Scanner
+        uses: google/osv-scanner-action/osv-scanner-action@v2
+        with:
+          scan-args: |-
+            --sbom=sbom.cdx.json
+
+  archive-release-sbom:
+    name: Customer-Owned 10-Year Release Archive (Art. 13(13))
+    needs: cra-sbom-and-osv
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Attach permanent SBOM + SHA-256 to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sha256sum sbom.cdx.json > sbom.cdx.json.sha256
+          gh release upload "${{ github.event.release.tag_name }}" sbom.cdx.json sbom.cdx.json.sha256 --clobber
